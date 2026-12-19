@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiagramDock for Confluence — Documentation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">DiagramDock <span class="brand-badge">Runs on Atlassian</span></a>
+      <nav>
+        <a class="active" href="index.html">Documentation</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">EULA &amp; Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>DiagramDock for Confluence Cloud</h1>
+    <p class="meta">Zero-egress vector SVG Mermaid diagrams and Markdown + Mermaid RFC documents, built 100% on Atlassian Forge.</p>
+
+    <div class="callout green">
+      <strong>100% Zero External Data Egress (Runs on Atlassian):</strong> DiagramDock renders Mermaid and Markdown completely inside your browser within Confluence Cloud's Forge sandbox. No diagram source, page content, user identity, or telemetry ever leaves Atlassian Cloud.
+    </div>
+
+    <h2>Core Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Crisp Vector SVG Diagrams</h3>
+        <p>Renders Mermaid diagrams as pure vector SVG that stays sharp at 300%+ zoom, with smooth wheel zoom, click-and-drag pan, an interactive minimap, and a native fullscreen lightbox.</p>
+      </div>
+      <div class="card">
+        <h3>Markdown + Mermaid RFC Mode</h3>
+        <p>Switch a macro to Markdown mode to write GitHub Flavored Markdown (headings, tables, code blocks, checklists) with inline interactive <code>```mermaid</code> diagrams in one macro.</p>
+      </div>
+      <div class="card">
+        <h3>Dual-Pane Editor &amp; Templates</h3>
+        <p>Includes 11 built-in diagram and RFC templates, line-numbered code editing, debounced live preview, line-pinpointed syntax error hints, and automatic Confluence Light/Dark theme synchronization.</p>
+      </div>
+      <div class="card">
+        <h3>SVG &amp; 3x PNG Export</h3>
+        <p>Download any diagram directly from the Confluence page as a crisp vector SVG or a high-DPI 3x Retina PNG without touching an external rendering server.</p>
+      </div>
+    </div>
+
+    <h2>Quick Start</h2>
+    <ol>
+      <li>Install <strong>DiagramDock</strong> from the Atlassian Marketplace onto your Confluence Cloud site.</li>
+      <li>Open any Confluence page in Edit mode and type <code>/DiagramDock</code> (or use the Insert Macro menu) to add the <strong>DiagramDock (Mermaid &amp; Markdown)</strong> macro.</li>
+      <li>Click the macro edit (pencil) icon to open the full-screen dual-pane editor.</li>
+      <li>Choose <strong>Mermaid Diagram</strong> mode or <strong>Markdown + Mermaid</strong> mode, pick a starter template or paste your code, and click <strong>Save</strong> (<code>Cmd/Ctrl + S</code>).</li>
+      <li>Publish the Confluence page to interact with zoom, pan, minimap, fullscreen lightbox, and SVG / 3x PNG export.</li>
+    </ol>
+
+    <h2>Confluence Compatibility &amp; Export Notes</h2>
+    <ul>
+      <li><strong>Nested Macros:</strong> Tested inside Confluence <code>Expand</code> and <code>Include Page</code> macros with zero-dimension resize guards.</li>
+      <li><strong>Dark Mode:</strong> Automatically follows Confluence Cloud Light and Dark color modes in real time.</li>
+      <li><strong>Zero-Egress Markdown Security:</strong> HTML is sanitized locally with DOMPurify and external <code>http(s)</code> image URLs inside Markdown mode are blocked by design so no outbound tracking requests can leave your browser.</li>
+      <li><strong>Confluence PDF / Word Export:</strong> Because DiagramDock performs zero external egress and uses no remote headless renderer, native Confluence PDF/Word page export outputs clean structured text and code blocks via Forge <code>adfExport</code>. Use the in-macro <strong>SVG</strong> or <strong>PNG 3x</strong> buttons when you need standalone raster/vector diagram files.</li>
+    </ul>
+
+    <h2>Example Mermaid Snippet</h2>
+    <pre>flowchart LR
+  User["Confluence User"] --&gt; Macro["DiagramDock Forge Macro"]
+  Macro --&gt; Render["Client-Side Mermaid SVG"]
+  Render --&gt; Viewer["Zoom / Pan / Minimap / Fullscreen"]
+  Render --&gt; Export["Local SVG &amp; 3x PNG Export"]</pre>
+  </main>
+
+  <footer>
+    DiagramDock for Confluence Cloud · Maintained by juexiao lin · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">EULA &amp; Terms</a> · <a href="support.html">Support</a>
+  </footer>
+</body>
+</html>

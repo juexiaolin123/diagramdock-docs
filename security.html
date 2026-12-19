@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security &amp; Zero-Egress Architecture — DiagramDock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">DiagramDock <span class="brand-badge">Runs on Atlassian</span></a>
+      <nav>
+        <a href="index.html">Documentation</a>
+        <a class="active" href="security.html">Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">EULA &amp; Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Security &amp; Zero-Egress Architecture</h1>
+    <p class="meta">Last Updated: December 20, 2026</p>
+
+    <div class="callout green">
+      <strong>Runs on Atlassian Eligible:</strong> DiagramDock uses 100% Atlassian-hosted Forge compute and Confluence macro configuration storage with zero external egress permissions.
+    </div>
+
+    <h2>Security Controls</h2>
+    <ul>
+      <li><strong>Zero External Egress:</strong> <code>manifest.yml</code> declares no <code>permissions.external</code> entries. No third-party CDN scripts, fonts, images, or remote rendering APIs are contacted.</li>
+      <li><strong>Minimal Permission Footprint:</strong> DiagramDock requests zero Confluence REST write scopes and zero external fetch permissions; it operates purely through Atlassian Forge macro configuration and client-side Custom UI rendering.</li>
+      <li><strong>Strict XSS &amp; HTML Sanitization:</strong> All Markdown output is sanitized locally with DOMPurify, Mermaid renders with strict security level and <code>htmlLabels: false</code>, and external <code>http(s)</code> image URLs in Markdown mode are blocked before rendering.</li>
+      <li><strong>Data Residency &amp; Isolation:</strong> All diagram definitions remain stored inside your Confluence Cloud page macro parameters, automatically inheriting your Confluence Cloud tenant's data residency region, encryption at rest/in transit, and page-level permissions.</li>
+    </ul>
+
+    <h2>Vulnerability Disclosure</h2>
+    <p>To report a security issue or vulnerability, please email <a href="mailto:juexiaolin@gmail.com">juexiaolin@gmail.com</a> with <code>[Security] DiagramDock</code> in the subject line. We acknowledge security reports within 24 hours.</p>
+  </main>
+
+  <footer>
+    DiagramDock for Confluence Cloud · Maintained by juexiao lin · <a href="index.html">Documentation</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">EULA &amp; Terms</a>
+  </footer>
+</body>
+</html>
